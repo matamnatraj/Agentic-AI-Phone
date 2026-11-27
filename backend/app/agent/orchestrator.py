@@ -408,17 +408,25 @@ class Orchestrator:
         self.store.audit(self.clock(), run.user_id, run.id, event, **detail)
 
 
+def _when(value: object) -> str:
+    """'2026-11-30T09:00:00+05:30' -> 'Mon 30 Nov 09:00' (kept in the offset it was planned in)."""
+    try:
+        return datetime.fromisoformat(str(value)).strftime("%a %d %b %H:%M")
+    except ValueError:
+        return str(value)
+
+
 def _describe(s: Step) -> str:
     a = s.args
     if s.tool == "calendar.create_event":
-        return f"calendar event '{a.get('title')}' at {a.get('start')}"
+        return f"calendar event '{a.get('title')}' on {_when(a.get('start'))}"
     if s.tool == "email.send_reply":
         to = (s.output or {}).get("to")
         return "email reply" + (f" to {to}" if to else "")
     if s.tool == "tasks.create":
         return f"task '{a.get('title')}'"
     if s.tool == "reminders.create":
-        return f"reminder '{a.get('text')}' at {a.get('remind_at')}"
+        return f"reminder '{a.get('text')}' on {_when(a.get('remind_at'))}"
     if s.tool == "memory.save":
         return f"remember '{a.get('content')}'"
     return s.tool

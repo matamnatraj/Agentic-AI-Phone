@@ -54,14 +54,17 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
               onRefresh: _load,
-              child: ListView(padding: const EdgeInsets.all(16), children: [
-                if (items.isEmpty) EmptyState(t.statusCompleted, icon: Icons.verified_user_outlined),
-                for (final a in items)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: ApprovalCard(approval: a, busy: _busy == a.id, onDecide: (ok) => _decide(a, ok)),
-                  ),
-              ]),
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  if (items.isEmpty) EmptyState(t.statusCompleted, icon: Icons.verified_user_outlined),
+                  for (final a in items)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: ApprovalCard(approval: a, busy: _busy == a.id, onDecide: (ok) => _decide(a, ok)),
+                    ),
+                ],
+              ),
             ),
     );
   }

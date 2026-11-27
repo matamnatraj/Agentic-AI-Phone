@@ -7,8 +7,7 @@ import 'fake_backend.dart';
 void main() {
   final fx = loadFixtures();
   Map<String, dynamic> obj(String k) => Map<String, dynamic>.from(fx[k] as Map);
-  List<Map<String, dynamic>> arr(String k) =>
-      (fx[k] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+  List<Map<String, dynamic>> arr(String k) => (fx[k] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
 
   test('profile', () {
     final p = Profile.fromJson(obj('me'));
@@ -22,11 +21,14 @@ void main() {
     expect(m.runId, isNotNull);
     final run = AgentRun.fromJson(obj('run_awaiting'));
     expect(run.status, 'awaiting_approval');
-    expect(run.pendingApprovals.map((a) => a.tool).toSet(),
-        {'calendar.create_event', 'email.send_reply', 'tasks.create'});
+    expect(run.pendingApprovals.map((a) => a.tool).toSet(), {
+      'calendar.create_event',
+      'email.send_reply',
+      'tasks.create',
+    });
     final email = run.pendingApprovals.firstWhere((a) => a.tool == 'email.send_reply');
     expect(email.risk, Risk.high);
-    expect(email.details['to'], 'priya@acme.example');   // backend-computed preview wins over raw args
+    expect(email.details['to'], 'priya@acme.example'); // backend-computed preview wins over raw args
     expect(run.steps.where((s) => s.round == 0).every((s) => s.status == 'succeeded'), isTrue);
   });
 

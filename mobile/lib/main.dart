@@ -18,7 +18,7 @@ Future<void> main() async {
   final AuthService auth;
   final BillingService billing;
   if (config.useFirebase) {
-    await Firebase.initializeApp();     // reads google-services.json / GoogleService-Info.plist
+    await Firebase.initializeApp(); // reads google-services.json / GoogleService-Info.plist
     auth = FirebaseAuthService(googleServerClientId: config.googleServerClientId);
     billing = StoreBillingService();
   } else {

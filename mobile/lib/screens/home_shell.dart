@@ -21,22 +21,34 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     return Scaffold(
-      body: IndexedStack(index: _index, children: const [
-        HomeScreen(),
-        AgentsScreen(),
-        ActivitiesScreen(),
-        ProfileScreen(),
-      ]),
+      body: IndexedStack(
+        index: _index,
+        children: const [HomeScreen(), AgentsScreen(), ActivitiesScreen(), ProfileScreen()],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: [
-          NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home), label: t.tabHome),
           NavigationDestination(
-              icon: const Icon(Icons.auto_awesome_outlined), selectedIcon: const Icon(Icons.auto_awesome), label: t.tabAgents),
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
+            label: t.tabHome,
+          ),
           NavigationDestination(
-              icon: const Icon(Icons.checklist_outlined), selectedIcon: const Icon(Icons.checklist), label: t.tabActivities),
-          NavigationDestination(icon: const Icon(Icons.person_outline), selectedIcon: const Icon(Icons.person), label: t.tabProfile),
+            icon: const Icon(Icons.auto_awesome_outlined),
+            selectedIcon: const Icon(Icons.auto_awesome),
+            label: t.tabAgents,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.checklist_outlined),
+            selectedIcon: const Icon(Icons.checklist),
+            label: t.tabActivities,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.person_outline),
+            selectedIcon: const Icon(Icons.person),
+            label: t.tabProfile,
+          ),
         ],
       ),
     );

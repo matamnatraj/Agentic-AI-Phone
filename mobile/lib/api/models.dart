@@ -18,15 +18,15 @@ class Profile {
   });
 
   factory Profile.fromJson(Map<String, dynamic> j) => Profile(
-        id: j['id'] as String,
-        email: j['email'] as String?,
-        displayName: j['display_name'] as String? ?? '',
-        language: j['language'] as String? ?? 'en',
-        timezone: j['timezone'] as String? ?? 'UTC',
-        memoryEnabled: j['memory_enabled'] as bool? ?? true,
-        autoApproveTools: List<String>.from(j['auto_approve_tools'] as List? ?? const []),
-        plan: j['plan'] as String? ?? 'free',
-      );
+    id: j['id'] as String,
+    email: j['email'] as String?,
+    displayName: j['display_name'] as String? ?? '',
+    language: j['language'] as String? ?? 'en',
+    timezone: j['timezone'] as String? ?? 'UTC',
+    memoryEnabled: j['memory_enabled'] as bool? ?? true,
+    autoApproveTools: List<String>.from(j['auto_approve_tools'] as List? ?? const []),
+    plan: j['plan'] as String? ?? 'free',
+  );
 
   final String id;
   final String? email;
@@ -49,13 +49,13 @@ class ChatMessage {
   });
 
   factory ChatMessage.fromJson(Map<String, dynamic> j) => ChatMessage(
-        id: j['id'] as String,
-        conversationId: j['conversation_id'] as String,
-        role: j['role'] as String,
-        content: j['content'] as String,
-        runId: j['run_id'] as String?,
-        createdAt: _date(j['created_at']) ?? DateTime.now(),
-      );
+    id: j['id'] as String,
+    conversationId: j['conversation_id'] as String,
+    role: j['role'] as String,
+    content: j['content'] as String,
+    runId: j['run_id'] as String?,
+    createdAt: _date(j['created_at']) ?? DateTime.now(),
+  );
 
   final String id;
   final String conversationId;
@@ -71,10 +71,10 @@ class ConversationSummary {
   ConversationSummary({required this.id, required this.title, required this.updatedAt});
 
   factory ConversationSummary.fromJson(Map<String, dynamic> j) => ConversationSummary(
-        id: j['id'] as String,
-        title: j['title'] as String,
-        updatedAt: _date(j['updated_at']) ?? DateTime.now(),
-      );
+    id: j['id'] as String,
+    title: j['title'] as String,
+    updatedAt: _date(j['updated_at']) ?? DateTime.now(),
+  );
 
   final String id;
   final String title;
@@ -85,10 +85,10 @@ class Conversation {
   Conversation({required this.id, required this.title, required this.messages});
 
   factory Conversation.fromJson(Map<String, dynamic> j) => Conversation(
-        id: j['id'] as String,
-        title: j['title'] as String,
-        messages: _list(j['messages'], ChatMessage.fromJson),
-      );
+    id: j['id'] as String,
+    title: j['title'] as String,
+    messages: _list(j['messages'], ChatMessage.fromJson),
+  );
 
   final String id;
   final String title;
@@ -164,15 +164,15 @@ class RunStep {
   });
 
   factory RunStep.fromJson(Map<String, dynamic> j) => RunStep(
-        id: j['id'] as String,
-        round: j['round'] as int,
-        tool: j['tool'] as String,
-        status: j['status'] as String,
-        rationale: j['rationale'] as String? ?? '',
-        risk: _risk(j['risk_level']),
-        verified: j['verified'] as bool? ?? false,
-        error: j['error'] as String?,
-      );
+    id: j['id'] as String,
+    round: j['round'] as int,
+    tool: j['tool'] as String,
+    status: j['status'] as String,
+    rationale: j['rationale'] as String? ?? '',
+    risk: _risk(j['risk_level']),
+    verified: j['verified'] as bool? ?? false,
+    error: j['error'] as String?,
+  );
 
   final String id;
   final int round;
@@ -198,16 +198,16 @@ class AgentRun {
   });
 
   factory AgentRun.fromJson(Map<String, dynamic> j) => AgentRun(
-        id: j['run_id'] as String,
-        status: j['status'] as String,
-        goal: j['goal'] as String,
-        conversationId: j['conversation_id'] as String?,
-        steps: _list(j['steps'], RunStep.fromJson),
-        pendingApprovals: _list(j['pending_approvals'], Approval.fromJson),
-        summary: j['summary'] as String?,
-        error: j['error'] as String?,
-        createdAt: _date(j['created_at']) ?? DateTime.now(),
-      );
+    id: j['run_id'] as String,
+    status: j['status'] as String,
+    goal: j['goal'] as String,
+    conversationId: j['conversation_id'] as String?,
+    steps: _list(j['steps'], RunStep.fromJson),
+    pendingApprovals: _list(j['pending_approvals'], Approval.fromJson),
+    summary: j['summary'] as String?,
+    error: j['error'] as String?,
+    createdAt: _date(j['created_at']) ?? DateTime.now(),
+  );
 
   final String id;
   final String status;
@@ -226,11 +226,11 @@ class RunSummary {
   RunSummary({required this.id, required this.goal, required this.status, required this.createdAt});
 
   factory RunSummary.fromJson(Map<String, dynamic> j) => RunSummary(
-        id: j['run_id'] as String,
-        goal: j['goal'] as String,
-        status: j['status'] as String,
-        createdAt: _date(j['created_at']) ?? DateTime.now(),
-      );
+    id: j['run_id'] as String,
+    goal: j['goal'] as String,
+    status: j['status'] as String,
+    createdAt: _date(j['created_at']) ?? DateTime.now(),
+  );
 
   final String id;
   final String goal;
@@ -242,12 +242,12 @@ class TaskItem {
   TaskItem({required this.id, required this.title, required this.status, required this.source, this.dueAt});
 
   factory TaskItem.fromJson(Map<String, dynamic> j) => TaskItem(
-        id: j['id'] as String,
-        title: j['title'] as String,
-        status: j['status'] as String,
-        source: j['source'] as String? ?? 'user',
-        dueAt: _date(j['due_at']),
-      );
+    id: j['id'] as String,
+    title: j['title'] as String,
+    status: j['status'] as String,
+    source: j['source'] as String? ?? 'user',
+    dueAt: _date(j['due_at']),
+  );
 
   final String id;
   final String title;
@@ -261,11 +261,8 @@ class TaskItem {
 class Reminder {
   Reminder({required this.id, required this.text, required this.scheduledAt});
 
-  factory Reminder.fromJson(Map<String, dynamic> j) => Reminder(
-        id: j['id'] as String,
-        text: j['text'] as String,
-        scheduledAt: _date(j['scheduled_at'])!,
-      );
+  factory Reminder.fromJson(Map<String, dynamic> j) =>
+      Reminder(id: j['id'] as String, text: j['text'] as String, scheduledAt: _date(j['scheduled_at'])!);
 
   final String id;
   final String text;
@@ -276,12 +273,12 @@ class MemoryItem {
   MemoryItem({required this.id, required this.type, required this.content, required this.source, this.key});
 
   factory MemoryItem.fromJson(Map<String, dynamic> j) => MemoryItem(
-        id: j['id'] as String,
-        type: j['memory_type'] as String,
-        key: j['key'] as String?,
-        content: j['content'] as String,
-        source: j['source'] as String,
-      );
+    id: j['id'] as String,
+    type: j['memory_type'] as String,
+    key: j['key'] as String?,
+    content: j['content'] as String,
+    source: j['source'] as String,
+  );
 
   final String id;
   final String type;
@@ -312,14 +309,14 @@ class IntegrationCard {
   });
 
   factory IntegrationCard.fromJson(Map<String, dynamic> j) => IntegrationCard(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        feature: j['feature'] as String,
-        status: j['status'] as String,
-        accountEmail: j['account_email'] as String?,
-        availableOnPlan: j['available_on_plan'] as bool,
-        minPlan: j['min_plan'] as String,
-      );
+    id: j['id'] as String,
+    name: j['name'] as String,
+    feature: j['feature'] as String,
+    status: j['status'] as String,
+    accountEmail: j['account_email'] as String?,
+    availableOnPlan: j['available_on_plan'] as bool,
+    minPlan: j['min_plan'] as String,
+  );
 
   final String id;
   final String name;
@@ -342,14 +339,14 @@ class PlanInfo {
   });
 
   factory PlanInfo.fromJson(Map<String, dynamic> j) => PlanInfo(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        priceInr: j['price_inr_month'] as int,
-        chatMessages: j['chat_messages_per_month'] as int,
-        agentRuns: j['agent_runs_per_month'] as int,
-        memoryItems: j['memory_items_max'] as int,
-        features: List<String>.from(j['features'] as List),
-      );
+    id: j['id'] as String,
+    name: j['name'] as String,
+    priceInr: j['price_inr_month'] as int,
+    chatMessages: j['chat_messages_per_month'] as int,
+    agentRuns: j['agent_runs_per_month'] as int,
+    memoryItems: j['memory_items_max'] as int,
+    features: List<String>.from(j['features'] as List),
+  );
 
   final String id;
   final String name;
@@ -361,15 +358,21 @@ class PlanInfo {
 }
 
 class Usage {
-  Usage({required this.plan, required this.chatUsed, required this.chatLimit, required this.runsUsed, required this.runsLimit});
+  Usage({
+    required this.plan,
+    required this.chatUsed,
+    required this.chatLimit,
+    required this.runsUsed,
+    required this.runsLimit,
+  });
 
   factory Usage.fromJson(Map<String, dynamic> j) => Usage(
-        plan: j['plan'] as String,
-        chatUsed: _map(j['chat_messages'])['used'] as int,
-        chatLimit: _map(j['chat_messages'])['limit'] as int,
-        runsUsed: _map(j['agent_runs'])['used'] as int,
-        runsLimit: _map(j['agent_runs'])['limit'] as int,
-      );
+    plan: j['plan'] as String,
+    chatUsed: _map(j['chat_messages'])['used'] as int,
+    chatLimit: _map(j['chat_messages'])['limit'] as int,
+    runsUsed: _map(j['agent_runs'])['used'] as int,
+    runsLimit: _map(j['agent_runs'])['limit'] as int,
+  );
 
   final String plan;
   final int chatUsed;
@@ -382,11 +385,11 @@ class SubscriptionInfo {
   SubscriptionInfo({required this.plan, required this.status, this.periodEnd, this.platform});
 
   factory SubscriptionInfo.fromJson(Map<String, dynamic> j) => SubscriptionInfo(
-        plan: j['plan'] as String,
-        status: j['status'] as String,
-        platform: j['platform'] as String?,
-        periodEnd: _date(j['current_period_end']),
-      );
+    plan: j['plan'] as String,
+    status: j['status'] as String,
+    platform: j['platform'] as String?,
+    periodEnd: _date(j['current_period_end']),
+  );
 
   final String plan;
   final String status;

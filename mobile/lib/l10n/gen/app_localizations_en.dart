@@ -42,8 +42,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suggestReminder => 'Remind me to call Mom tomorrow at 9am';
 
   @override
-  String get suggestRemember =>
-      'Remember that I prefer meetings between 11 and 5pm';
+  String get suggestRemember => 'Remember that I prefer meetings between 11 and 5pm';
 
   @override
   String get recentConversations => 'Recent conversations';
@@ -82,8 +81,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The microphone is used only while you hold this screen open. Nothing is recorded in the background.';
 
   @override
-  String get voiceUnavailable =>
-      'Speech recognition isn\'t available on this device.';
+  String get voiceUnavailable => 'Speech recognition isn\'t available on this device.';
 
   @override
   String get stop => 'Stop';
@@ -199,8 +197,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memory => 'Memory';
 
   @override
-  String get memoryHint =>
-      'Things you\'ve asked me to remember. You can edit or delete them at any time.';
+  String get memoryHint => 'Things you\'ve asked me to remember. You can edit or delete them at any time.';
 
   @override
   String get memoryEnabled => 'Use memory';
@@ -303,8 +300,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devSignIn => 'Development sign-in';
 
   @override
-  String get devSignInHint =>
-      'Dev builds sign in with a test identity. Production builds use Google, Apple or email.';
+  String get devSignInHint => 'Dev builds sign in with a test identity. Production builds use Google, Apple or email.';
 
   @override
   String get tagline => 'Your phone. Your AI. Your personal agent.';
@@ -322,8 +318,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get somethingWrong => 'Something went wrong';
 
   @override
-  String get quotaReached =>
-      'You\'ve reached this month\'s limit for your plan.';
+  String get quotaReached => 'You\'ve reached this month\'s limit for your plan.';
 
   @override
   String get save => 'Save';

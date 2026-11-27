@@ -42,8 +42,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get suggestReminder => 'Recuérdame llamar a mamá mañana a las 9';
 
   @override
-  String get suggestRemember =>
-      'Recuerda que prefiero reuniones entre las 11 y las 5';
+  String get suggestRemember => 'Recuerda que prefiero reuniones entre las 11 y las 5';
 
   @override
   String get recentConversations => 'Conversaciones recientes';
@@ -82,8 +81,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'El micrófono solo se usa mientras esta pantalla está abierta. No se graba nada en segundo plano.';
 
   @override
-  String get voiceUnavailable =>
-      'El reconocimiento de voz no está disponible en este dispositivo.';
+  String get voiceUnavailable => 'El reconocimiento de voz no está disponible en este dispositivo.';
 
   @override
   String get stop => 'Detener';
@@ -199,8 +197,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memory => 'Memoria';
 
   @override
-  String get memoryHint =>
-      'Lo que me pediste recordar. Puedes editarlo o borrarlo cuando quieras.';
+  String get memoryHint => 'Lo que me pediste recordar. Puedes editarlo o borrarlo cuando quieras.';
 
   @override
   String get memoryEnabled => 'Usar memoria';

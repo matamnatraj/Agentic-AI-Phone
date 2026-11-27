@@ -72,7 +72,12 @@ class _ChatScreenState extends State<ChatScreen> {
     if (content.isEmpty || _sending) return;
     _input.clear();
     final pending = ChatMessage(
-        id: 'local', conversationId: _conversationId ?? '', role: 'user', content: content, createdAt: DateTime.now());
+      id: 'local',
+      conversationId: _conversationId ?? '',
+      role: 'user',
+      content: content,
+      createdAt: DateTime.now(),
+    );
     setState(() {
       _sending = true;
       _messages.add(pending);
@@ -99,11 +104,14 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _scrollToEnd() => WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scroll.hasClients) {
-          _scroll.animateTo(_scroll.position.maxScrollExtent,
-              duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
-        }
-      });
+    if (_scroll.hasClients) {
+      _scroll.animateTo(
+        _scroll.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+    }
+  });
 
   Future<void> _voice() async {
     final text = await Navigator.of(context).push<String>(MaterialPageRoute(builder: (_) => const VoiceScreen()));
@@ -115,55 +123,63 @@ class _ChatScreenState extends State<ChatScreen> {
     final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(_title.isEmpty ? t.appName : _title, maxLines: 1, overflow: TextOverflow.ellipsis)),
-      body: Column(children: [
-        if (_loading) const LinearProgressIndicator(),
-        Expanded(
-          child: ListView.builder(
-            controller: _scroll,
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-            itemCount: _messages.length + (_sending ? 1 : 0),
-            itemBuilder: (context, i) {
-              if (i == _messages.length) return const _Typing();
-              final m = _messages[i];
-              return _Bubble(
-                key: ValueKey('msg-${m.id}-$i'),
-                message: m,
-                // Only the first assistant message for a run carries the live panel.
-                showRun: m.runId != null && _messages.indexWhere((x) => x.runId == m.runId && !x.isUser) == i,
-                onRunFinished: _reload,
-              );
-            },
+      body: Column(
+        children: [
+          if (_loading) const LinearProgressIndicator(),
+          Expanded(
+            child: ListView.builder(
+              controller: _scroll,
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+              itemCount: _messages.length + (_sending ? 1 : 0),
+              itemBuilder: (context, i) {
+                if (i == _messages.length) return const _Typing();
+                final m = _messages[i];
+                return _Bubble(
+                  key: ValueKey('msg-${m.id}-$i'),
+                  message: m,
+                  // Only the first assistant message for a run carries the live panel.
+                  showRun: m.runId != null && _messages.indexWhere((x) => x.runId == m.runId && !x.isUser) == i,
+                  onRunFinished: _reload,
+                );
+              },
+            ),
           ),
-        ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-            child: Row(children: [
-              IconButton.filledTonal(tooltip: t.speak, onPressed: _sending ? null : _voice, icon: const Icon(Icons.mic_none)),
-              const SizedBox(width: 8),
-              Expanded(
-                child: TextField(
-                  key: const ValueKey('chat-input'),
-                  controller: _input,
-                  minLines: 1,
-                  maxLines: 5,
-                  textInputAction: TextInputAction.send,
-                  onSubmitted: _send,
-                  decoration: InputDecoration(hintText: t.askAnything),
-                ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+              child: Row(
+                children: [
+                  IconButton.filledTonal(
+                    tooltip: t.speak,
+                    onPressed: _sending ? null : _voice,
+                    icon: const Icon(Icons.mic_none),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TextField(
+                      key: const ValueKey('chat-input'),
+                      controller: _input,
+                      minLines: 1,
+                      maxLines: 5,
+                      textInputAction: TextInputAction.send,
+                      onSubmitted: _send,
+                      decoration: InputDecoration(hintText: t.askAnything),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filled(
+                    key: const ValueKey('chat-send'),
+                    tooltip: t.send,
+                    onPressed: _sending ? null : () => _send(_input.text),
+                    icon: const Icon(Icons.arrow_upward),
+                  ),
+                ],
               ),
-              const SizedBox(width: 8),
-              IconButton.filled(
-                key: const ValueKey('chat-send'),
-                tooltip: t.send,
-                onPressed: _sending ? null : () => _send(_input.text),
-                icon: const Icon(Icons.arrow_upward),
-              ),
-            ]),
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -202,44 +218,52 @@ class _Bubble extends StatelessWidget {
         ),
         border: user ? null : Border.all(color: theme.dividerColor.withValues(alpha: .3)),
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SelectableText(message.content,
-            style: theme.textTheme.bodyMedium?.copyWith(color: user ? theme.colorScheme.onPrimary : null, height: 1.35)),
-        if (showRun) ...[
-          const SizedBox(height: 10),
-          RunPanel(runId: message.runId!, onFinished: onRunFinished),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SelectableText(
+            message.content,
+            style: theme.textTheme.bodyMedium?.copyWith(color: user ? theme.colorScheme.onPrimary : null, height: 1.35),
+          ),
+          if (showRun) ...[const SizedBox(height: 10), RunPanel(runId: message.runId!, onFinished: onRunFinished)],
         ],
-      ]),
+      ),
     );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Column(crossAxisAlignment: user ? CrossAxisAlignment.end : CrossAxisAlignment.start, children: [
-        bubble,
-        if (!user && message.id != 'local')
-          Row(mainAxisSize: MainAxisSize.min, children: [
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              tooltip: t.copy,
-              iconSize: 18,
-              icon: const Icon(Icons.copy_outlined),
-              onPressed: () => Clipboard.setData(ClipboardData(text: message.content)),
+      child: Column(
+        crossAxisAlignment: user ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        children: [
+          bubble,
+          if (!user && message.id != 'local')
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: t.copy,
+                  iconSize: 18,
+                  icon: const Icon(Icons.copy_outlined),
+                  onPressed: () => Clipboard.setData(ClipboardData(text: message.content)),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: t.speak,
+                  iconSize: 18,
+                  icon: const Icon(Icons.volume_up_outlined),
+                  onPressed: () => s.voice.speak(message.content, languageCode: s.language),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: t.shareWhatsApp,
+                  iconSize: 18,
+                  icon: const Icon(Icons.share_outlined),
+                  onPressed: () => _shareWhatsApp(context),
+                ),
+              ],
             ),
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              tooltip: t.speak,
-              iconSize: 18,
-              icon: const Icon(Icons.volume_up_outlined),
-              onPressed: () => s.voice.speak(message.content, languageCode: s.language),
-            ),
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              tooltip: t.shareWhatsApp,
-              iconSize: 18,
-              icon: const Icon(Icons.share_outlined),
-              onPressed: () => _shareWhatsApp(context),
-            ),
-          ]),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -249,10 +273,10 @@ class _Typing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Padding(
-          padding: EdgeInsets.all(12),
-          child: SizedBox(width: 40, child: LinearProgressIndicator(minHeight: 3)),
-        ),
-      );
+    alignment: AlignmentDirectional.centerStart,
+    child: Padding(
+      padding: EdgeInsets.all(12),
+      child: SizedBox(width: 40, child: LinearProgressIndicator(minHeight: 3)),
+    ),
+  );
 }

@@ -76,43 +76,55 @@ class _RunPanelState extends State<RunPanel> {
     }
     final theme = Theme.of(context);
     final actions = run.steps.where((s) => s.risk != Risk.low).toList();
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(children: [
-        Icon(Icons.auto_awesome, size: 16, color: statusColor(context, run.status)),
-        const SizedBox(width: 6),
-        Text(runStatusLabel(t, run.status),
-            style: theme.textTheme.labelLarge?.copyWith(color: statusColor(context, run.status))),
-        const Spacer(),
-        TextButton(
-          onPressed: () => Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => RunScreen(runId: run.id)))
-              .then((_) => _load()),
-          child: Text(t.steps),
-        ),
-      ]),
-      if (run.pendingApprovals.length > 1)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: FilledButton.tonal(
-            key: const ValueKey('approve-all'),
-            onPressed: _approvingAll || _busyId != null ? null : _approveAll,
-            child: Text(t.approveAll),
-          ),
-        ),
-      for (final a in run.pendingApprovals)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: ApprovalCard(approval: a, busy: _busyId == a.id, onDecide: (ok) => _decide(a, ok)),
-        ),
-      if (run.pendingApprovals.isEmpty && actions.isNotEmpty)
-        Wrap(spacing: 6, runSpacing: 6, children: [
-          for (final s in actions)
-            Chip(
-              avatar: Icon(toolIcon(s.tool), size: 16, color: statusColor(context, s.status)),
-              label: Text(toolLabel(s.tool)),
-              visualDensity: VisualDensity.compact,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.auto_awesome, size: 16, color: statusColor(context, run.status)),
+            const SizedBox(width: 6),
+            Text(
+              runStatusLabel(t, run.status),
+              style: theme.textTheme.labelLarge?.copyWith(color: statusColor(context, run.status)),
             ),
-        ]),
-    ]);
+            const Spacer(),
+            TextButton(
+              onPressed: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (_) => RunScreen(runId: run.id)))
+                      .then((_) => _load()),
+              child: Text(t.steps),
+            ),
+          ],
+        ),
+        if (run.pendingApprovals.length > 1)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: FilledButton.tonal(
+              key: const ValueKey('approve-all'),
+              onPressed: _approvingAll || _busyId != null ? null : _approveAll,
+              child: Text(t.approveAll),
+            ),
+          ),
+        for (final a in run.pendingApprovals)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: ApprovalCard(approval: a, busy: _busyId == a.id, onDecide: (ok) => _decide(a, ok)),
+          ),
+        if (run.pendingApprovals.isEmpty && actions.isNotEmpty)
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final s in actions)
+                Chip(
+                  avatar: Icon(toolIcon(s.tool), size: 16, color: statusColor(context, s.status)),
+                  label: Text(toolLabel(s.tool)),
+                  visualDensity: VisualDensity.compact,
+                ),
+            ],
+          ),
+      ],
+    );
   }
 }

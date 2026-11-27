@@ -42,8 +42,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suggestReminder => 'Rappelle-moi d\'appeler maman demain à 9 h';
 
   @override
-  String get suggestRemember =>
-      'Souviens-toi que je préfère les réunions entre 11 h et 17 h';
+  String get suggestRemember => 'Souviens-toi que je préfère les réunions entre 11 h et 17 h';
 
   @override
   String get recentConversations => 'Conversations récentes';
@@ -82,8 +81,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le micro n\'est utilisé que lorsque cet écran est ouvert. Rien n\'est enregistré en arrière-plan.';
 
   @override
-  String get voiceUnavailable =>
-      'La reconnaissance vocale n\'est pas disponible sur cet appareil.';
+  String get voiceUnavailable => 'La reconnaissance vocale n\'est pas disponible sur cet appareil.';
 
   @override
   String get stop => 'Arrêter';
@@ -263,8 +261,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportData => 'Exporter mes données';
 
   @override
-  String get exportCopied =>
-      'Vos données ont été copiées dans le presse-papiers au format JSON.';
+  String get exportCopied => 'Vos données ont été copiées dans le presse-papiers au format JSON.';
 
   @override
   String get clearHistory => 'Effacer l\'historique des conversations';
@@ -323,8 +320,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get somethingWrong => 'Une erreur s\'est produite';
 
   @override
-  String get quotaReached =>
-      'Vous avez atteint la limite mensuelle de votre plan.';
+  String get quotaReached => 'Vous avez atteint la limite mensuelle de votre plan.';
 
   @override
   String get save => 'Enregistrer';

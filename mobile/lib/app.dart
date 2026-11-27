@@ -66,14 +66,17 @@ class _SessionState extends State<_Session> {
               ? const CircularProgressIndicator()
               : Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text(t.somethingWrong, style: Theme.of(context).textTheme.titleMedium),
-                    const SizedBox(height: 8),
-                    Text('${s.loadError}', textAlign: TextAlign.center),
-                    const SizedBox(height: 16),
-                    FilledButton(onPressed: s.load, child: Text(t.retry)),
-                    TextButton(onPressed: s.signOut, child: Text(t.signOut)),
-                  ]),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(t.somethingWrong, style: Theme.of(context).textTheme.titleMedium),
+                      const SizedBox(height: 8),
+                      Text('${s.loadError}', textAlign: TextAlign.center),
+                      const SizedBox(height: 16),
+                      FilledButton(onPressed: s.load, child: Text(t.retry)),
+                      TextButton(onPressed: s.signOut, child: Text(t.signOut)),
+                    ],
+                  ),
                 ),
         ),
       );

@@ -39,12 +39,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get suggestPrepareDay => 'कल के लिए मेरा दिन तैयार करो';
 
   @override
-  String get suggestReminder =>
-      'मुझे कल सुबह 9 बजे माँ को फ़ोन करने की याद दिलाना';
+  String get suggestReminder => 'मुझे कल सुबह 9 बजे माँ को फ़ोन करने की याद दिलाना';
 
   @override
-  String get suggestRemember =>
-      'याद रखो कि मुझे 11 से 5 बजे के बीच मीटिंग पसंद है';
+  String get suggestRemember => 'याद रखो कि मुझे 11 से 5 बजे के बीच मीटिंग पसंद है';
 
   @override
   String get recentConversations => 'हाल की बातचीत';
@@ -199,8 +197,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get memory => 'याददाश्त';
 
   @override
-  String get memoryHint =>
-      'जो बातें आपने याद रखने को कहीं। आप इन्हें कभी भी बदल या मिटा सकते हैं।';
+  String get memoryHint => 'जो बातें आपने याद रखने को कहीं। आप इन्हें कभी भी बदल या मिटा सकते हैं।';
 
   @override
   String get memoryEnabled => 'याददाश्त इस्तेमाल करें';
@@ -263,8 +260,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get exportData => 'मेरा डेटा निर्यात करें';
 
   @override
-  String get exportCopied =>
-      'आपका डेटा JSON के रूप में क्लिपबोर्ड पर कॉपी हो गया।';
+  String get exportCopied => 'आपका डेटा JSON के रूप में क्लिपबोर्ड पर कॉपी हो गया।';
 
   @override
   String get clearHistory => 'बातचीत का इतिहास मिटाएँ';
@@ -304,8 +300,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get devSignIn => 'डेवलपमेंट साइन-इन';
 
   @override
-  String get devSignInHint =>
-      'डेव बिल्ड टेस्ट पहचान से साइन इन करते हैं। प्रोडक्शन में Google, Apple या ईमेल।';
+  String get devSignInHint => 'डेव बिल्ड टेस्ट पहचान से साइन इन करते हैं। प्रोडक्शन में Google, Apple या ईमेल।';
 
   @override
   String get tagline => 'आपका फ़ोन। आपका AI। आपका निजी एजेंट।';

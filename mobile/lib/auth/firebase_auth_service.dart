@@ -24,7 +24,7 @@ class FirebaseAuthService extends AuthService {
   bool get supportsGoogle => true;
 
   @override
-  bool get supportsApple => Platform.isIOS;   // Apple's rules require it on iOS when other social logins exist
+  bool get supportsApple => Platform.isIOS; // Apple's rules require it on iOS when other social logins exist
 
   @override
   bool get supportsEmail => true;
@@ -45,8 +45,7 @@ class FirebaseAuthService extends AuthService {
 
   Future<void> _ensureGoogle() async {
     if (_googleReady) return;
-    await GoogleSignIn.instance.initialize(
-        serverClientId: googleServerClientId.isEmpty ? null : googleServerClientId);
+    await GoogleSignIn.instance.initialize(serverClientId: googleServerClientId.isEmpty ? null : googleServerClientId);
     _googleReady = true;
   }
 

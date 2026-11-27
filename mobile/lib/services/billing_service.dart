@@ -57,7 +57,10 @@ class StoreBillingService implements BillingService {
       if (p.status == PurchaseStatus.purchased || p.status == PurchaseStatus.restored) {
         try {
           final sub = await _api.verifyPurchase(
-              platform: _platform, productId: p.productID, token: p.verificationData.serverVerificationData);
+            platform: _platform,
+            productId: p.productID,
+            token: p.verificationData.serverVerificationData,
+          );
           _onPlan(sub.plan);
         } on ApiException {
           // Leave the transaction open; the store re-delivers it and we verify again.
@@ -89,7 +92,10 @@ class DevBillingService implements BillingService {
   @override
   Future<void> buy(String productId) async {
     final sub = await _api.verifyPurchase(
-        platform: 'google_play', productId: productId, token: 'dev-purchase:${_api.newIdempotencyKey()}');
+      platform: 'google_play',
+      productId: productId,
+      token: 'dev-purchase:${_api.newIdempotencyKey()}',
+    );
     _onPlan(sub.plan);
   }
 

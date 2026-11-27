@@ -57,9 +57,9 @@ class _MemoryScreenState extends State<MemoryScreen> {
   }
 
   String _source(MemoryItem i) => switch (i.source) {
-        'agent_approved' => 'Saved by the assistant with your approval',
-        _ => 'Added by you',
-      };
+    'agent_approved' => 'Saved by the assistant with your approval',
+    _ => 'Added by you',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -78,49 +78,55 @@ class _MemoryScreenState extends State<MemoryScreen> {
       ),
       body: st == null
           ? const Center(child: CircularProgressIndicator())
-          : ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 96), children: [
-              Text(t.memoryHint, style: TextStyle(color: Theme.of(context).colorScheme.outline)),
-              const SizedBox(height: 8),
-              SwitchListTile(
-                key: const ValueKey('memory-toggle'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(t.memoryEnabled),
-                value: st.enabled,
-                onChanged: (v) => _guard(() => s.updateProfile({'memory_enabled': v})),
-              ),
-              if (st.items.isEmpty) EmptyState(t.noMemory, icon: Icons.psychology_outlined),
-              for (final i in st.items)
-                Card(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  child: ListTile(
-                    key: ValueKey('memory-${i.id}'),
-                    title: Text(i.key == null ? i.content : '${i.key!.replaceAll('_', ' ')}: ${i.content}'),
-                    subtitle: Text(_source(i)),
-                    trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                      IconButton(
-                        tooltip: t.edit,
-                        icon: const Icon(Icons.edit_outlined),
-                        onPressed: () async {
-                          final text = await _ask(t.edit, initial: i.content);
-                          if (text != null && text.isNotEmpty) await _guard(() => s.api.editMemory(i.id, text));
-                        },
+          : ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+              children: [
+                Text(t.memoryHint, style: TextStyle(color: Theme.of(context).colorScheme.outline)),
+                const SizedBox(height: 8),
+                SwitchListTile(
+                  key: const ValueKey('memory-toggle'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(t.memoryEnabled),
+                  value: st.enabled,
+                  onChanged: (v) => _guard(() => s.updateProfile({'memory_enabled': v})),
+                ),
+                if (st.items.isEmpty) EmptyState(t.noMemory, icon: Icons.psychology_outlined),
+                for (final i in st.items)
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      key: ValueKey('memory-${i.id}'),
+                      title: Text(i.key == null ? i.content : '${i.key!.replaceAll('_', ' ')}: ${i.content}'),
+                      subtitle: Text(_source(i)),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            tooltip: t.edit,
+                            icon: const Icon(Icons.edit_outlined),
+                            onPressed: () async {
+                              final text = await _ask(t.edit, initial: i.content);
+                              if (text != null && text.isNotEmpty) await _guard(() => s.api.editMemory(i.id, text));
+                            },
+                          ),
+                          IconButton(
+                            key: ValueKey('memory-delete-${i.id}'),
+                            tooltip: t.delete,
+                            icon: const Icon(Icons.delete_outline),
+                            onPressed: () => _guard(() => s.api.deleteMemory(i.id)),
+                          ),
+                        ],
                       ),
-                      IconButton(
-                        key: ValueKey('memory-delete-${i.id}'),
-                        tooltip: t.delete,
-                        icon: const Icon(Icons.delete_outline),
-                        onPressed: () => _guard(() => s.api.deleteMemory(i.id)),
-                      ),
-                    ]),
+                    ),
                   ),
-                ),
-              if (st.items.isNotEmpty)
-                TextButton.icon(
-                  onPressed: () => _guard(s.api.clearMemory),
-                  icon: const Icon(Icons.delete_sweep_outlined),
-                  label: Text(t.clearMemory),
-                ),
-            ]),
+                if (st.items.isNotEmpty)
+                  TextButton.icon(
+                    onPressed: () => _guard(s.api.clearMemory),
+                    icon: const Icon(Icons.delete_sweep_outlined),
+                    label: Text(t.clearMemory),
+                  ),
+              ],
+            ),
     );
   }
 }

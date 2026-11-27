@@ -17,7 +17,8 @@ class PushService {
   Future<void> register({String? appVersion}) async {
     final messaging = FirebaseMessaging.instance;
     final settings = await messaging.requestPermission();
-    final allowed = settings.authorizationStatus == AuthorizationStatus.authorized ||
+    final allowed =
+        settings.authorizationStatus == AuthorizationStatus.authorized ||
         settings.authorizationStatus == AuthorizationStatus.provisional;
     if (!allowed) {
       await api.registerDevice(platform: _platform, appVersion: appVersion);
@@ -25,7 +26,8 @@ class PushService {
     }
     // Every new or rotated token is sent to the backend.
     _sub ??= messaging.onRegistered.listen(
-        (token) => api.registerDevice(platform: _platform, pushToken: token, appVersion: appVersion).ignore());
+      (token) => api.registerDevice(platform: _platform, pushToken: token, appVersion: appVersion).ignore(),
+    );
     await messaging.register();
   }
 

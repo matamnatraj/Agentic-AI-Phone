@@ -77,31 +77,42 @@ class _VoiceScreenState extends State<VoiceScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(children: [
-            const Spacer(),
-            AssistantOrb(size: 140, active: _listening, level: _text.isEmpty ? 0 : .6, onTap: _listening ? _finish : _start),
-            const SizedBox(height: 24),
-            Text(
-              _available == false ? t.voiceUnavailable : (_listening ? t.listening : t.tapToSpeak),
-              style: theme.textTheme.titleMedium,
-            ),
-            const SizedBox(height: 16),
-            Text(_text, textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
-            const Spacer(),
-            Text(t.micPermission,
-                textAlign: TextAlign.center, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
-            const SizedBox(height: 16),
-            Row(children: [
-              Expanded(child: OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: Text(t.cancel))),
-              const SizedBox(width: 12),
-              Expanded(
-                child: FilledButton(
-                  onPressed: _text.trim().isEmpty ? null : _finish,
-                  child: Text(t.send),
-                ),
+          child: Column(
+            children: [
+              const Spacer(),
+              AssistantOrb(
+                size: 140,
+                active: _listening,
+                level: _text.isEmpty ? 0 : .6,
+                onTap: _listening ? _finish : _start,
               ),
-            ]),
-          ]),
+              const SizedBox(height: 24),
+              Text(
+                _available == false ? t.voiceUnavailable : (_listening ? t.listening : t.tapToSpeak),
+                style: theme.textTheme.titleMedium,
+              ),
+              const SizedBox(height: 16),
+              Text(_text, textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
+              const Spacer(),
+              Text(
+                t.micPermission,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: Text(t.cancel)),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton(onPressed: _text.trim().isEmpty ? null : _finish, child: Text(t.send)),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

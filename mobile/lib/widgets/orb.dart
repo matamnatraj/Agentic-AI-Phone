@@ -53,39 +53,45 @@ class _AssistantOrbState extends State<AssistantOrb> with SingleTickerProviderSt
             return SizedBox(
               width: widget.size * 1.4,
               height: widget.size * 1.4,
-              child: Stack(alignment: Alignment.center, children: [
-                if (widget.active)
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  if (widget.active)
+                    Transform.scale(
+                      scale: ring,
+                      child: Container(
+                        width: widget.size,
+                        height: widget.size,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.violet.withValues(alpha: .18),
+                        ),
+                      ),
+                    ),
                   Transform.scale(
-                    scale: ring,
+                    scale: breathe,
                     child: Container(
                       width: widget.size,
                       height: widget.size,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.violet.withValues(alpha: .18),
+                        gradient: SweepGradient(
+                          transform: GradientRotation(phase),
+                          colors: const [AppColors.violet, AppColors.blue, Color(0xFF55D6FF), AppColors.violet],
+                        ),
+                        boxShadow: [
+                          BoxShadow(color: AppColors.violet.withValues(alpha: .35), blurRadius: 32, spreadRadius: 2),
+                        ],
+                      ),
+                      child: Icon(
+                        widget.active ? Icons.graphic_eq : Icons.mic_none,
+                        color: Colors.white,
+                        size: widget.size * .34,
                       ),
                     ),
                   ),
-                Transform.scale(
-                  scale: breathe,
-                  child: Container(
-                    width: widget.size,
-                    height: widget.size,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: SweepGradient(
-                        transform: GradientRotation(phase),
-                        colors: const [AppColors.violet, AppColors.blue, Color(0xFF55D6FF), AppColors.violet],
-                      ),
-                      boxShadow: [
-                        BoxShadow(color: AppColors.violet.withValues(alpha: .35), blurRadius: 32, spreadRadius: 2),
-                      ],
-                    ),
-                    child: Icon(widget.active ? Icons.graphic_eq : Icons.mic_none,
-                        color: Colors.white, size: widget.size * .34),
-                  ),
-                ),
-              ]),
+                ],
+              ),
             );
           },
         ),

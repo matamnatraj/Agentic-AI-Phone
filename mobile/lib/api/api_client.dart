@@ -26,7 +26,7 @@ typedef TokenProvider = Future<String?> Function();
 /// Thin, typed client for the backend REST API.
 class ApiClient {
   ApiClient({required this.baseUrl, required this.token, http.Client? httpClient})
-      : _http = httpClient ?? http.Client();
+    : _http = httpClient ?? http.Client();
 
   final String baseUrl;
   final TokenProvider token;
@@ -34,11 +34,15 @@ class ApiClient {
   final _rand = Random.secure();
 
   /// Unique per user action; the server uses it to make retries safe.
-  String newIdempotencyKey() =>
-      List.generate(16, (_) => _rand.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
+  String newIdempotencyKey() => List.generate(16, (_) => _rand.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
 
-  Future<dynamic> _send(String method, String path,
-      {Object? body, Map<String, String>? query, bool idempotent = false}) async {
+  Future<dynamic> _send(
+    String method,
+    String path, {
+    Object? body,
+    Map<String, String>? query,
+    bool idempotent = false,
+  }) async {
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: query);
     final t = await token();
     final headers = <String, String>{
@@ -59,15 +63,17 @@ class ApiClient {
     final decoded = jsonDecode(utf8.decode(res.bodyBytes));
     if (res.statusCode >= 400) {
       final err = decoded is Map ? decoded['error'] as Map? : null;
-      throw ApiException(res.statusCode, err?['code'] as String? ?? 'error',
-          err?['message'] as String? ?? 'Request failed (${res.statusCode})');
+      throw ApiException(
+        res.statusCode,
+        err?['code'] as String? ?? 'error',
+        err?['message'] as String? ?? 'Request failed (${res.statusCode})',
+      );
     }
     return decoded;
   }
 
   Map<String, dynamic> _obj(Object? v) => Map<String, dynamic>.from(v as Map);
-  List<Map<String, dynamic>> _arr(Object? v) =>
-      (v as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+  List<Map<String, dynamic>> _arr(Object? v) => (v as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
 
   // ---------------------------------------------------------------- profile
   Future<Profile> me() async => Profile.fromJson(_obj(await _send('GET', '/v1/users/me')));
@@ -79,11 +85,16 @@ class ApiClient {
 
   // ---------------------------------------------------------------- chat
   Future<ChatMessage> sendMessage(String content, {String? conversationId, String? language}) async =>
-      ChatMessage.fromJson(_obj(await _send('POST', '/v1/chat/messages', idempotent: true, body: {
-        'content': content,
-        'conversation_id': ?conversationId,
-        'language': ?language,
-      })));
+      ChatMessage.fromJson(
+        _obj(
+          await _send(
+            'POST',
+            '/v1/chat/messages',
+            idempotent: true,
+            body: {'content': content, 'conversation_id': ?conversationId, 'language': ?language},
+          ),
+        ),
+      );
 
   Future<List<ConversationSummary>> conversations() async =>
       _arr(await _send('GET', '/v1/conversations')).map(ConversationSummary.fromJson).toList();
@@ -107,8 +118,8 @@ class ApiClient {
   Future<List<Approval>> pendingApprovals() async =>
       _arr(await _send('GET', '/v1/approvals')).map(Approval.fromJson).toList();
 
-  Future<AgentRun> decide(String approvalId, {required bool approve}) async => AgentRun.fromJson(
-      _obj(await _send('POST', '/v1/approvals/$approvalId/${approve ? 'approve' : 'reject'}')));
+  Future<AgentRun> decide(String approvalId, {required bool approve}) async =>
+      AgentRun.fromJson(_obj(await _send('POST', '/v1/approvals/$approvalId/${approve ? 'approve' : 'reject'}')));
 
   Future<List<Map<String, dynamic>>> tools() async => _arr(await _send('GET', '/v1/tools'));
 
@@ -116,27 +127,32 @@ class ApiClient {
   Future<List<TaskItem>> tasks({String status = 'open'}) async =>
       _arr(await _send('GET', '/v1/tasks', query: {'status': status})).map(TaskItem.fromJson).toList();
 
-  Future<TaskItem> createTask(String title, {DateTime? dueAt}) async =>
-      TaskItem.fromJson(_obj(await _send('POST', '/v1/tasks', idempotent: true, body: {
-        'title': title,
-        if (dueAt != null) 'due_at': dueAt.toUtc().toIso8601String(),
-      })));
+  Future<TaskItem> createTask(String title, {DateTime? dueAt}) async => TaskItem.fromJson(
+    _obj(
+      await _send(
+        'POST',
+        '/v1/tasks',
+        idempotent: true,
+        body: {'title': title, if (dueAt != null) 'due_at': dueAt.toUtc().toIso8601String()},
+      ),
+    ),
+  );
 
-  Future<TaskItem> setTaskDone(String id, bool done) async => TaskItem.fromJson(
-      _obj(await _send('PATCH', '/v1/tasks/$id', body: {'status': done ? 'done' : 'open'})));
+  Future<TaskItem> setTaskDone(String id, bool done) async =>
+      TaskItem.fromJson(_obj(await _send('PATCH', '/v1/tasks/$id', body: {'status': done ? 'done' : 'open'})));
 
   Future<void> deleteTask(String id) => _send('DELETE', '/v1/tasks/$id');
 
-  Future<List<Reminder>> reminders() async =>
-      _arr(await _send('GET', '/v1/reminders')).map(Reminder.fromJson).toList();
+  Future<List<Reminder>> reminders() async => _arr(await _send('GET', '/v1/reminders')).map(Reminder.fromJson).toList();
 
   Future<void> cancelReminder(String id) => _send('DELETE', '/v1/reminders/$id');
 
   // ---------------------------------------------------------------- memory
   Future<MemoryState> memory() async => MemoryState.fromJson(_obj(await _send('GET', '/v1/memory')));
 
-  Future<MemoryItem> addMemory(String content) async => MemoryItem.fromJson(_obj(
-      await _send('POST', '/v1/memory', body: {'content': content, 'memory_type': 'profile'})));
+  Future<MemoryItem> addMemory(String content) async => MemoryItem.fromJson(
+    _obj(await _send('POST', '/v1/memory', body: {'content': content, 'memory_type': 'profile'})),
+  );
 
   Future<MemoryItem> editMemory(String id, String content) async =>
       MemoryItem.fromJson(_obj(await _send('PATCH', '/v1/memory/$id', body: {'content': content})));
@@ -157,24 +173,28 @@ class ApiClient {
   Future<void> disconnectGoogle() => _send('DELETE', '/v1/integrations/google');
 
   // ---------------------------------------------------------------- billing
-  Future<List<PlanInfo>> plans() async =>
-      _arr(await _send('GET', '/v1/plans')).map(PlanInfo.fromJson).toList();
+  Future<List<PlanInfo>> plans() async => _arr(await _send('GET', '/v1/plans')).map(PlanInfo.fromJson).toList();
 
   Future<SubscriptionInfo> subscription() async =>
       SubscriptionInfo.fromJson(_obj(await _send('GET', '/v1/subscriptions')));
 
-  Future<SubscriptionInfo> verifyPurchase(
-          {required String platform, required String productId, required String token}) async =>
-      SubscriptionInfo.fromJson(_obj(await _send('POST', '/v1/subscriptions/verify',
-          body: {'platform': platform, 'product_id': productId, 'token': token})));
+  Future<SubscriptionInfo> verifyPurchase({
+    required String platform,
+    required String productId,
+    required String token,
+  }) async => SubscriptionInfo.fromJson(
+    _obj(
+      await _send(
+        'POST',
+        '/v1/subscriptions/verify',
+        body: {'platform': platform, 'product_id': productId, 'token': token},
+      ),
+    ),
+  );
 
   // ---------------------------------------------------------------- devices & account
   Future<void> registerDevice({required String platform, String? pushToken, String? appVersion}) =>
-      _send('POST', '/v1/devices', body: {
-        'platform': platform,
-        'push_token': ?pushToken,
-        'app_version': ?appVersion,
-      });
+      _send('POST', '/v1/devices', body: {'platform': platform, 'push_token': ?pushToken, 'app_version': ?appVersion});
 
   Future<Map<String, dynamic>> exportData() async => _obj(await _send('GET', '/v1/account/export'));
 

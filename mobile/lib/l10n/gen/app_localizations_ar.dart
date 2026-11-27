@@ -77,8 +77,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tapToSpeak => 'اضغط على الميكروفون وتحدّث';
 
   @override
-  String get micPermission =>
-      'يُستخدم الميكروفون فقط أثناء فتح هذه الشاشة. لا يُسجَّل أي شيء في الخلفية.';
+  String get micPermission => 'يُستخدم الميكروفون فقط أثناء فتح هذه الشاشة. لا يُسجَّل أي شيء في الخلفية.';
 
   @override
   String get voiceUnavailable => 'التعرّف على الكلام غير متاح على هذا الجهاز.';
@@ -197,8 +196,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get memory => 'الذاكرة';
 
   @override
-  String get memoryHint =>
-      'أشياء طلبت مني تذكّرها. يمكنك تعديلها أو حذفها في أي وقت.';
+  String get memoryHint => 'أشياء طلبت مني تذكّرها. يمكنك تعديلها أو حذفها في أي وقت.';
 
   @override
   String get memoryEnabled => 'استخدام الذاكرة';
@@ -301,8 +299,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get devSignIn => 'تسجيل دخول التطوير';
 
   @override
-  String get devSignInHint =>
-      'تسجّل نسخ التطوير الدخول بهوية تجريبية. في الإنتاج: Google أو Apple أو البريد.';
+  String get devSignInHint => 'تسجّل نسخ التطوير الدخول بهوية تجريبية. في الإنتاج: Google أو Apple أو البريد.';
 
   @override
   String get tagline => 'هاتفك. ذكاؤك الاصطناعي. وكيلك الشخصي.';

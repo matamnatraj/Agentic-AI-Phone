@@ -76,39 +76,44 @@ class _IntegrationsListState extends State<IntegrationsList> with WidgetsBinding
     final cards = _cards;
     if (cards == null) return const Padding(padding: EdgeInsets.all(24), child: LinearProgressIndicator());
     return Card(
-      child: Column(children: [
-        for (final c in cards)
-          ListTile(
-            key: ValueKey('integration-${c.id}'),
-            leading: Icon(switch (c.feature) {
-              'calendar' => Icons.event_outlined,
-              'email' => Icons.mail_outline,
-              _ => Icons.share_outlined,
-            }),
-            title: Text(c.name),
-            subtitle: Text(switch (c.status) {
-              'connected' => '${t.connected}${c.accountEmail == null ? '' : ' · ${c.accountEmail}'}',
-              'demo' => t.demoData,
-              'on_device' => t.onDevice,
-              _ => c.availableOnPlan ? t.notConnected : t.needsPlan(c.minPlan),
-            }),
-            trailing: switch (c.status) {
-              'connected' => ConstrainedBox(
+      child: Column(
+        children: [
+          for (final c in cards)
+            ListTile(
+              key: ValueKey('integration-${c.id}'),
+              leading: Icon(switch (c.feature) {
+                'calendar' => Icons.event_outlined,
+                'email' => Icons.mail_outline,
+                _ => Icons.share_outlined,
+              }),
+              title: Text(c.name),
+              subtitle: Text(switch (c.status) {
+                'connected' => '${t.connected}${c.accountEmail == null ? '' : ' · ${c.accountEmail}'}',
+                'demo' => t.demoData,
+                'on_device' => t.onDevice,
+                _ => c.availableOnPlan ? t.notConnected : t.needsPlan(c.minPlan),
+              }),
+              trailing: switch (c.status) {
+                'connected' => ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 128),
-                  child: TextButton(onPressed: _disconnect, child: Text(t.disconnect, overflow: TextOverflow.ellipsis)),
+                  child: TextButton(
+                    onPressed: _disconnect,
+                    child: Text(t.disconnect, overflow: TextOverflow.ellipsis),
+                  ),
                 ),
-              'on_device' => const Icon(Icons.check, color: AppColors.success),
-              // Bounded so long translations can't push the tile off-screen.
-              _ => ConstrainedBox(
+                'on_device' => const Icon(Icons.check, color: AppColors.success),
+                // Bounded so long translations can't push the tile off-screen.
+                _ => ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 128),
                   child: FilledButton.tonal(
                     onPressed: () => _connect(c),
                     child: Text(c.availableOnPlan ? t.connect : t.upgrade, overflow: TextOverflow.ellipsis),
                   ),
                 ),
-            },
-          ),
-      ]),
+              },
+            ),
+        ],
+      ),
     );
   }
 }

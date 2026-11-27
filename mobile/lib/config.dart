@@ -3,11 +3,11 @@ class AppConfig {
   const AppConfig({required this.apiBaseUrl, required this.authMode, required this.googleServerClientId});
 
   factory AppConfig.fromEnvironment() => const AppConfig(
-        // Android emulator reaches the host machine at 10.0.2.2.
-        apiBaseUrl: String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:8000'),
-        authMode: String.fromEnvironment('AUTH_MODE', defaultValue: 'dev'),
-        googleServerClientId: String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID'),
-      );
+    // Android emulator reaches the host machine at 10.0.2.2.
+    apiBaseUrl: String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:8000'),
+    authMode: String.fromEnvironment('AUTH_MODE', defaultValue: 'dev'),
+    googleServerClientId: String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID'),
+  );
 
   final String apiBaseUrl;
 

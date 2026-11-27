@@ -14,14 +14,8 @@ abstract class VoiceService {
 
 /// Maps the app language to a speech locale. Telugu and Hindi quality depends on the
 /// device's speech engine and must be tested on real devices (DPR section 4).
-String speechLocale(String languageCode) => const {
-      'en': 'en-IN',
-      'hi': 'hi-IN',
-      'te': 'te-IN',
-      'es': 'es-ES',
-      'fr': 'fr-FR',
-      'ar': 'ar-SA',
-    }[languageCode] ??
+String speechLocale(String languageCode) =>
+    const {'en': 'en-IN', 'hi': 'hi-IN', 'te': 'te-IN', 'es': 'es-ES', 'fr': 'fr-FR', 'ar': 'ar-SA'}[languageCode] ??
     'en-US';
 
 class DeviceVoiceService implements VoiceService {
@@ -40,7 +34,10 @@ class DeviceVoiceService implements VoiceService {
   }
 
   @override
-  Future<void> listen({required String languageCode, required void Function(String text, bool isFinal) onResult}) async {
+  Future<void> listen({
+    required String languageCode,
+    required void Function(String text, bool isFinal) onResult,
+  }) async {
     if (!await init()) return;
     await _stt.listen(
       onResult: (r) => onResult(r.recognizedWords, r.finalResult),

@@ -40,7 +40,8 @@ ThemeData buildTheme(Brightness brightness) {
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: shape.copyWith(
-          side: BorderSide(color: dark ? Colors.white.withValues(alpha: 0.06) : const Color(0xFFE6E8F0))),
+        side: BorderSide(color: dark ? Colors.white.withValues(alpha: 0.06) : const Color(0xFFE6E8F0)),
+      ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,

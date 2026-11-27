@@ -73,15 +73,15 @@ class AppState extends ChangeNotifier {
   }
 
   static String? _ianaGuess(Duration offset) => const {
-        330: 'Asia/Kolkata',
-        0: 'Europe/London',
-        60: 'Europe/Paris',
-        240: 'Asia/Dubai',
-        180: 'Asia/Riyadh',
-        -300: 'America/New_York',
-        -480: 'America/Los_Angeles',
-        480: 'Asia/Singapore',
-      }[offset.inMinutes];
+    330: 'Asia/Kolkata',
+    0: 'Europe/London',
+    60: 'Europe/Paris',
+    240: 'Asia/Dubai',
+    180: 'Asia/Riyadh',
+    -300: 'America/New_York',
+    -480: 'America/Los_Angeles',
+    480: 'Asia/Singapore',
+  }[offset.inMinutes];
 }
 
 /// Makes [AppState] available to the widget tree and rebuilds dependents when it changes.

@@ -3,6 +3,7 @@ import 'package:assistant/auth/auth_service.dart';
 import 'package:assistant/services/billing_service.dart';
 import 'package:assistant/state/app_state.dart';
 import 'package:assistant/widgets/orb.dart';
+import 'package:assistant/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -34,7 +35,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('dev-sign-in')));
     await tester.pumpAndSettle();
     expect(find.text('Hi Alice, how can I help?'), findsOneWidget);
-    expect(find.widgetWithText(ActionChip, 'Prepare my day for tomorrow'), findsOneWidget);
+    expect(find.widgetWithText(SuggestionChip, 'Prepare my day for tomorrow'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     // Every API call carried the dev identity.
     expect(backend.requests.every((r) => r.headers['Authorization'] == 'Bearer dev:alice:alice@example.com'), isTrue);
@@ -42,30 +43,36 @@ void main() {
 
   testWidgets('prepare my day: approval cards, approve all, verified result in chat', (tester) async {
     final (backend, _) = await pumpApp(tester);
-    await tester.tap(find.widgetWithText(ActionChip, 'Prepare my day for tomorrow'));
+    await tester.tap(find.widgetWithText(SuggestionChip, 'Prepare my day for tomorrow'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining("I've prepared 3 action(s)"), findsOneWidget);
     expect(find.text('Send email reply'), findsOneWidget);
     expect(find.text('High risk – review carefully'), findsOneWidget);
-    expect(find.text('priya@acme.example'), findsWidgets);     // recipient from the backend preview
+    expect(find.text('priya@acme.example'), findsWidgets); // recipient from the backend preview
     expect(find.byKey(const ValueKey('approve-all')), findsOneWidget);
     // Chat sends carry an idempotency key so retries are safe.
-    expect(backend.requests.firstWhere((r) => r.url.path == '/v1/chat/messages').headers['Idempotency-Key'], isNotEmpty);
+    expect(
+      backend.requests.firstWhere((r) => r.url.path == '/v1/chat/messages').headers['Idempotency-Key'],
+      isNotEmpty,
+    );
 
     await tester.tap(find.byKey(const ValueKey('approve-all')));
     await tester.pumpAndSettle();
     expect(backend.count('POST', '/v1/approvals/'), 3);
     expect(find.byKey(const ValueKey('approve-all')), findsNothing);
-    expect(find.text('Approve'), findsNothing);              // no approval cards left
-    await tester.scrollUntilVisible(find.textContaining('Done: email reply to priya@acme.example'), 300,
-        scrollable: find.byType(Scrollable).first);
+    expect(find.text('Approve'), findsNothing); // no approval cards left
+    await tester.scrollUntilVisible(
+      find.textContaining('Done: email reply to priya@acme.example'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('Done: email reply to priya@acme.example'), findsOneWidget);
   });
 
   testWidgets('declining one action only sends that decision', (tester) async {
     final (backend, _) = await pumpApp(tester);
-    await tester.tap(find.widgetWithText(ActionChip, 'Prepare my day for tomorrow'));
+    await tester.tap(find.widgetWithText(SuggestionChip, 'Prepare my day for tomorrow'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Decline').first);
     await tester.pumpAndSettle();
@@ -87,7 +94,7 @@ void main() {
 
   testWidgets('Arabic profile switches the whole app to right-to-left', (tester) async {
     await pumpApp(tester, language: 'ar');
-    expect(find.text('الرئيسية'), findsOneWidget);   // "Home"
+    expect(find.text('الرئيسية'), findsOneWidget); // "Home"
     final dir = Directionality.of(tester.element(find.text('الرئيسية')));
     expect(dir, TextDirection.rtl);
   });
@@ -112,7 +119,7 @@ void main() {
     await tester.tap(find.text('हिन्दी'));
     await tester.pumpAndSettle();
     expect(backend.language, 'hi');
-    expect(find.text('प्रोफ़ाइल'), findsWidgets);   // "Profile" in Hindi
+    expect(find.text('प्रोफ़ाइल'), findsWidgets); // "Profile" in Hindi
   });
 
   testWidgets('memory: list and clear', (tester) async {
@@ -141,7 +148,11 @@ void main() {
       expect(find.text(name), findsOneWidget);
     }
     expect(find.text('₹499/month'), findsOneWidget);
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('buy-pro')), 200, scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('buy-pro')),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.tap(find.byKey(const ValueKey('buy-pro')));
     await tester.pumpAndSettle();
     expect(backend.count('POST', '/v1/subscriptions/verify'), 1);
@@ -153,7 +164,7 @@ void main() {
     await tester.tap(find.text('Agents'));
     await tester.pumpAndSettle();
     expect(find.text('Create calendar event'), findsOneWidget);
-    expect(find.text('Transfer money'), findsNothing);       // critical tools are never offered
+    expect(find.text('Transfer money'), findsNothing); // critical tools are never offered
     await tester.scrollUntilVisible(find.text('Gmail'), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text('Using demo data'), findsWidgets);
   });

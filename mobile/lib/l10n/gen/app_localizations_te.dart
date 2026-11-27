@@ -39,12 +39,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get suggestPrepareDay => 'రేపటి కోసం నా రోజును సిద్ధం చేయి';
 
   @override
-  String get suggestReminder =>
-      'రేపు ఉదయం 9 గంటలకు అమ్మకు ఫోన్ చేయమని గుర్తు చేయి';
+  String get suggestReminder => 'రేపు ఉదయం 9 గంటలకు అమ్మకు ఫోన్ చేయమని గుర్తు చేయి';
 
   @override
-  String get suggestRemember =>
-      'నాకు 11 నుండి 5 మధ్య మీటింగ్‌లు ఇష్టమని గుర్తుంచుకో';
+  String get suggestRemember => 'నాకు 11 నుండి 5 మధ్య మీటింగ్‌లు ఇష్టమని గుర్తుంచుకో';
 
   @override
   String get recentConversations => 'ఇటీవలి సంభాషణలు';
@@ -199,8 +197,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get memory => 'జ్ఞాపకం';
 
   @override
-  String get memoryHint =>
-      'మీరు గుర్తుంచుకోమని చెప్పిన విషయాలు. వీటిని ఎప్పుడైనా మార్చవచ్చు లేదా తొలగించవచ్చు.';
+  String get memoryHint => 'మీరు గుర్తుంచుకోమని చెప్పిన విషయాలు. వీటిని ఎప్పుడైనా మార్చవచ్చు లేదా తొలగించవచ్చు.';
 
   @override
   String get memoryEnabled => 'జ్ఞాపకాన్ని ఉపయోగించు';
